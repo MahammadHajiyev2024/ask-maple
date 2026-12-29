@@ -1,9 +1,11 @@
 # Ask Maple
 
+[![CI](https://github.com/MahammadHajiyev2024/ask-maple/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MahammadHajiyev2024/ask-maple/actions/workflows/ci.yml)
+
 Ask a company's sales data a question in plain English, and see exactly how the answer was
 calculated.
 
-> **Status:** Just started. Phase 1 (data and metrics) is next.
+> **Status:** Phase 1 (data and metrics) is in progress. There's no working app yet.
 
 ## Overview
 
@@ -21,6 +23,27 @@ AI-written SQL can be wrong and still look right. Ask Maple is designed around t
   behind it is real or simulated.
 - **Accuracy is measured and published,** using a fixed set of test questions with known answers.
 
+## Architecture
+
+This is the planned design.
+
+```mermaid
+flowchart TB
+    gold["Gold tables in Databricks"] -->|export script| snapshot["Snapshot<br/>Parquet files and control totals"]
+    snapshot --> dbt["dbt on DuckDB<br/>Clean views, tests, metric definitions"]
+    dbt --> tools["Three tools<br/>Approved metrics, catalog search, read-only SQL"]
+    tools <--> claude["Claude<br/>Chooses which tool to use"]
+    claude <--> api["FastAPI"]
+    api <--> page["Web page"]
+```
+
+The snapshot is the only link between the two projects. An export script copies the gold tables to
+Parquet files, along with control totals calculated separately in Databricks. Tests fail if the
+metrics here don't match those totals.
+
+The public app never queries Databricks, so visitors can't use up the pipeline's compute quota. The
+cost is that answers are only as recent as the last export, and the page will always show that date.
+
 ## Roadmap
 
 - [ ] Phase 1: Data snapshot and metric definitions
@@ -28,6 +51,26 @@ AI-written SQL can be wrong and still look right. Ask Maple is designed around t
 - [ ] Phase 3: AI question answering and evaluation
 - [ ] Phase 4: Web interface
 - [ ] Phase 5: Public launch
+
+## Development
+
+You need [Git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/), which installs the right
+Python version for you.
+
+```bash
+git clone https://github.com/MahammadHajiyev2024/ask-maple.git
+cd ask-maple
+uv sync
+uv run pre-commit install
+```
+
+Run the same checks as CI with these commands.
+
+```bash
+uv run ruff check --fix .
+uv run ruff format .
+uv run pytest
+```
 
 ## Data
 
