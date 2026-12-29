@@ -69,8 +69,21 @@ Run the same checks as CI with these commands.
 ```bash
 uv run ruff check --fix .
 uv run ruff format .
+uv run sqlfluff lint export
 uv run pytest
 ```
+
+### Making a New Snapshot
+
+This needs access to the pipeline's Databricks workspace. Copy `.env.example` to `.env`, fill in the
+settings, and run the export while the pipeline is idle.
+
+```bash
+uv run --env-file .env python -m export.gold
+```
+
+The files go to `data/snapshot/`, which Git ignores. `manifest.json` is written last, so it only
+exists if every table and control total was exported.
 
 ## Data
 
