@@ -1,0 +1,7 @@
+[sqlfluff]
+dialect = duckdb
+max_line_length = 100
+sql_file_exts = .sql
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
