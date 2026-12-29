@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets: never commit real credentials
+.env
+.env.*
+!.env.example
+
+# Tool caches
+.ruff_cache/
+.pytest_cache/
+
+# Data: the snapshot is published as a GitHub Release, never committed.
+# Small sample files for the tests are the exception.
+data/
+*.duckdb
+*.duckdb.wal
+*.parquet
+!tests/fixtures/**/*.parquet
+
+# dbt build output
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# AI assistant files and private working notes (kept local)
+.claude/
+CLAUDE.md
+.superpowers/
+docs/superpowers/
+docs/ai-context/
