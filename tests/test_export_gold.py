@@ -70,6 +70,11 @@ def test_manifest_records_the_export_date(conn: FakeConnection, tmp_path: Path) 
     assert read_manifest(tmp_path)["exported_on"] == "2026-12-30"
 
 
+def test_manifest_records_the_last_sale_date(conn: FakeConnection, tmp_path: Path) -> None:
+    gold.export_gold(conn, tmp_path, EXPORTED_ON)
+    assert read_manifest(tmp_path)["data_through"] == "2025-06-20"
+
+
 def test_manifest_records_row_counts(conn: FakeConnection, tmp_path: Path) -> None:
     gold.export_gold(conn, tmp_path, EXPORTED_ON)
     tables = read_manifest(tmp_path)["tables"]
