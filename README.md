@@ -42,7 +42,8 @@ Parquet files, along with control totals calculated separately in Databricks. Te
 metrics here don't match those totals.
 
 The public app never queries Databricks, so visitors can't use up the pipeline's compute quota. The
-cost is that answers are only as recent as the last export, and the page will always show that date.
+cost is that answers are only as recent as the last export. The app treats the last sale date in the
+snapshot as today, and the page will always show it.
 
 ## Roadmap
 

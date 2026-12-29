@@ -137,14 +137,14 @@ def test_receivables_by_year(conn: FakeConnection) -> None:
             "overdue_share": 1,
         },
         "2025": {
-            "accounts_receivable_gbp": 120,
-            "accounts_receivable_usd": 150,
-            "overdue_share": 0.25,
+            "accounts_receivable_gbp": 110,
+            "accounts_receivable_usd": 137.5,
+            "overdue_share": 0.75,
         },
         "total": {
-            "accounts_receivable_gbp": 150,
-            "accounts_receivable_usd": 210,
-            "overdue_share": 0.4,
+            "accounts_receivable_gbp": 140,
+            "accounts_receivable_usd": 197.5,
+            "overdue_share": 0.8,
         },
     }
     check(conn, "receivables_by_year", expected)
@@ -152,9 +152,9 @@ def test_receivables_by_year(conn: FakeConnection) -> None:
 
 def test_receivables_by_segment(conn: FakeConnection) -> None:
     expected = {
-        "Retail": {"accounts_receivable_gbp": 60, "overdue_share": 1},
-        "Wholesale": {"accounts_receivable_gbp": 90, "overdue_share": 0},
-        "total": {"accounts_receivable_gbp": 150, "overdue_share": 0.4},
+        "Retail": {"accounts_receivable_gbp": 50, "overdue_share": 0.5},
+        "Wholesale": {"accounts_receivable_gbp": 90, "overdue_share": 1},
+        "total": {"accounts_receivable_gbp": 140, "overdue_share": 0.8},
     }
     check(conn, "receivables_by_segment", expected)
 

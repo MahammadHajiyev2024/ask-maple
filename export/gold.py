@@ -8,7 +8,7 @@ import json
 import os
 from collections.abc import Iterator
 from contextlib import contextmanager
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -79,6 +79,14 @@ def export_table(conn: Connection, table: str, out_dir: Path) -> int:
     return data.num_rows
 
 
+def read_last_sale_date(conn: Connection) -> date:
+    """Return the date of the last sale, which the app treats as today."""
+    with conn.cursor() as cursor:
+        cursor.execute("select max(date_key) from gold.fact_sales")
+        [(date_key,)] = cursor.fetchall()
+    return datetime.strptime(str(date_key), "%Y%m%d").date()
+
+
 def read_control_total(conn: Connection, sql_file: Path) -> dict[str, dict[str, Any]]:
     """Run one control-total query and return its metrics for each group, plus the total.
 
@@ -122,6 +130,7 @@ def export_gold(conn: Connection, out_dir: Path, exported_on: date) -> None:
 
     manifest = {
         "exported_on": exported_on.isoformat(),
+        "data_through": read_last_sale_date(conn).isoformat(),
         "tables": tables,
         "control_totals": control_totals,
     }

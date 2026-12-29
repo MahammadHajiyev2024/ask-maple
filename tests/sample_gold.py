@@ -3,6 +3,8 @@
 # Three sales invoices (100, 200 and 300) and one return (-60).
 # INV-1 has two lines, one per category. Customer C1 has two versions (keys 11 and 12)
 # because they moved from Retail to Wholesale. A pound is worth $2 in 2024 and $1.25 in 2025.
+# The last sale is on 2025-06-20, so an invoice due that day is not overdue yet. The -10 is a
+# refund the customer has not been paid back.
 SAMPLE_GOLD = """
 create schema gold;
 
@@ -39,13 +41,13 @@ create table gold.fact_receivables (
     due_date_key integer,
     customer_key bigint,
     outstanding_amount_gbp decimal(18, 2),
-    outstanding_amount_usd decimal(18, 2),
-    is_overdue boolean
+    outstanding_amount_usd decimal(18, 2)
 );
 insert into gold.fact_receivables values
-    (20240315, 11, 30, 60, true),
-    (20250110, 12, 90, 112.50, false),
-    (20250620, 21, 30, 37.50, true);
+    (20240315, 11, 30, 60),
+    (20250110, 12, 90, 112.50),
+    (20250620, 21, 30, 37.50),
+    (20250620, 21, -10, -12.50);
 
 create table gold.fact_stock_movements (
     date_key integer,
