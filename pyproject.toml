@@ -18,8 +18,17 @@ testpaths = ["tests"]
 
 [dependency-groups]
 dev = [
+    "duckdb>=2.0.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
     "sqlfluff>=4.6.1",
 ]
+export = [
+    "databricks-sql-connector>=4.11.0",
+    "pyarrow>=27.0.0",
+]
+
+[tool.uv]
+# The export libraries are only needed to make a snapshot and to test that code.
+default-groups = ["dev", "export"]
