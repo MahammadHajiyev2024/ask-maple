@@ -25,17 +25,10 @@ AI-written SQL can be wrong and still look right. Ask Maple is designed around t
 
 ## Architecture
 
-This is the planned design.
+This is the planned design. The export and the snapshot are built, and the rest follows the roadmap
+below.
 
-```mermaid
-flowchart TB
-    gold["Gold tables in Databricks"] -->|export script| snapshot["Snapshot<br/>Parquet files and control totals"]
-    snapshot --> dbt["dbt on DuckDB<br/>Clean views, tests, metric definitions"]
-    dbt --> tools["Three tools<br/>Approved metrics, catalog search, read-only SQL"]
-    tools <--> claude["Claude<br/>Chooses which tool to use"]
-    claude <--> api["FastAPI"]
-    api <--> page["Web page"]
-```
+![Architecture: gold tables are exported from Databricks to a snapshot, and the app answers questions from it with three tools chosen by Claude](docs/architecture.drawio.svg)
 
 The snapshot is the only link between the two projects. An export script copies the gold tables to
 Parquet files, along with control totals calculated separately in Databricks. Tests fail if the
